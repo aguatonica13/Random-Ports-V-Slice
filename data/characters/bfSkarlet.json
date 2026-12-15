@@ -1,0 +1,102 @@
+{
+	"renderType": "multisparrow",
+	"version": "1.0.1",
+	"offsets": [
+		0,
+		0
+	],
+	"danceEvery": 1,
+	"scale": 1,
+	"name": "Boyfriend (Graffiti Groovin)",
+	"cameraOffsets": [
+		0,
+		-50
+	],
+	"flipX": true,
+	"isPixel": false,
+	"singTime": 8,
+	"startingAnimation": "idle",
+	"healthIcon": {
+		"id": "bf",
+		"isPixel": false,
+		"flipX": false
+	},
+	"assetPath": "characters/bf",
+	"animations": [
+		{
+			"frameIndices": [],
+			"prefix": "idle0",
+			"offsets": [
+				0,
+				0
+			],
+			"frameRate": 24,
+			"name": "idle",
+			"looped": false
+		},
+		{
+			"frameIndices": [],
+			"prefix": "down0",
+			"offsets": [
+				13,
+				-33
+			],
+			"frameRate": 24,
+			"name": "singDOWN",
+			"looped": false
+		},
+		{
+			"frameIndices": [],
+			"prefix": "up0",
+			"offsets": [
+				-36,
+				20
+			],
+			"frameRate": 24,
+			"name": "singUP",
+			"looped": false
+		},
+		{
+			"frameIndices": [],
+			"prefix": "right0",
+			"offsets": [
+				-40,
+				0
+			],
+			"frameRate": 24,
+			"name": "singRIGHT",
+			"looped": false
+		},
+		{
+			"frameIndices": [],
+			"prefix": "left 0",
+			"offsets": [
+				12,
+				4
+			],
+			"frameRate": 24,
+			"name": "singLEFT",
+			"looped": false
+		},
+{
+      "name": "firstDeath",
+      "prefix": "dead intro0",
+"assetPath": "characters/bf-gameover",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "deathLoop",
+      "prefix": "death loop0",
+      "looped": true,"assetPath": "characters/bf-gameover",
+
+      "offsets": [0, 0]
+    },
+    {
+      "name": "deathConfirm",
+      "prefix": "death confirm0","assetPath": "characters/bf-gameover",
+
+      "offsets": [0, 0]
+    }
+
+	]
+}

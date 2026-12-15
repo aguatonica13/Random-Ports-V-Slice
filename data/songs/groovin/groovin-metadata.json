@@ -1,0 +1,46 @@
+{
+	"version": "2.2.4",
+	"songName": "Groovin",
+	"artist": "Kalpy",
+	"charter": "Agua Tonica",
+	"offsets": {},
+	"playData": {
+		"difficulties": [
+			"hard"
+		],
+		"characters": {
+			"player": "bfSkarlet",
+			"opponent": "skarlet",
+			"opponentVocals": [
+				"skarlet"
+			],
+			"playerVocals": [
+				"bfSkarlet"
+			]
+		},
+		"stage": "subway",
+		"noteStyle": "funkin",
+		"ratings": {
+			"normal": 0,
+			"hard": 6
+		},
+		"album": "randomPorts",
+		"stickerPack": "default",
+		"previewStart": 0.215059865200778,
+		"previewEnd": 0.325848280607239
+	},
+	"generatedBy": "Friday Night Funkin' - v0.8.6",
+	"timeChanges": [
+		{
+			"t": 0,
+			"b": 0,
+			"bpm": 115,
+			"bt": [
+				4,
+				4,
+				4,
+				4
+			]
+		}
+	]
+}

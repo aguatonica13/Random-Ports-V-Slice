@@ -1,0 +1,92 @@
+{
+  "version": "1.0.0",
+  "name": "Chris",
+  "assetPath": "characters/chrisAssets",
+  "startingAnimation": "idle",
+  "singTime": 6.1,
+  "scale": 0.9,
+  "flipX": false,
+  "offsets": [
+    0,
+    0
+  ],
+  "cameraOffsets": [
+    -20,
+    190
+  ],
+  "healthIcon": {
+    "id": "chris",
+    "scale": 1,
+    "flipX": false,
+    "isPixel": false
+  },
+  "healthbarColors": [
+    197,
+    105,
+    60
+  ],
+  "renderType": "sparrow",
+  "isPixel": false,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "chris idle",
+      "fps": 24,
+      "looped": false,
+      "offsets": [
+        20,
+        -80
+      ]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "chris left",
+      "fps": 24,
+      "looped": false,
+      "offsets": [
+        27,
+        -65
+      ]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "chris down",
+      "fps": 24,
+      "looped": false,
+      "offsets": [
+        6,
+        -142
+      ]
+    },
+    {
+      "name": "singUP",
+      "prefix": "chris up",
+      "fps": 24,
+      "looped": false,
+      "offsets": [
+        -17,
+        -36
+      ]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "chris right",
+      "fps": 24,
+      "looped": false,
+      "offsets": [
+        -32,
+        -98
+      ]
+    },
+    {
+      "name": "laugh",
+      "prefix": "chris laugh",
+      "fps": 24,
+      "looped": false,
+      "offsets": [
+        -10,
+        -144
+      ]
+    }
+  ]
+}

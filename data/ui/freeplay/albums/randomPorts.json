@@ -1,0 +1,14 @@
+{
+	"version": "1.0.0",
+	"name": "Random Ports",
+	"artists": [
+		"AguaTonica"
+	],
+	"albumArtAsset": "freeplay/albumRoll/groovinAlbum",
+	"albumTitleAsset": "freeplay/albumRoll/groovinAlbum",
+	"albumTitleOffsets": [
+		-10,
+		0
+	],
+	"albumOSTName": "RANDOM PORTS OST"
+}

@@ -1,0 +1,136 @@
+import funkin.play.stage.Stage;
+import funkin.play.PlayState;
+import funkin.play.character.CharacterType;
+import funkin.graphics.shaders.DropShadowShader;
+import funkin.graphics.shaders.AdjustColorShader;
+import openfl.filters.ShaderFilter;
+
+class Subway extends Stage
+{
+	var metroDarkShader:AdjustColorShader = null;
+	var metroDarkFilter:ShaderFilter = null;
+	var metroDarkCam = null;
+
+	override public function new()
+	{
+		super('subway');
+	}
+
+	override public function onCreate(event)
+	{
+		super.onCreate(event);
+		applyMetroDark();
+	}
+
+	override public function addCharacter(character, charType)
+	{
+		super.addCharacter(character, charType);
+
+		applyMetroDark();
+
+		switch (charType)
+		{
+			case CharacterType.BF:
+				applyCharacterLighting(character, true);
+			case CharacterType.DAD:
+				applyCharacterLighting(character, false);
+			default:
+		}
+	}
+
+	override public function onBeatHit(event)
+	{
+		super.onBeatHit(event);
+
+		playPropAnimation("bump1", "bump1");
+		playPropAnimation("bump2", "bump2");
+		playPropAnimation("bump_front", "bumpin");
+	}
+
+	function playPropAnimation(propName:String, animName:String)
+	{
+		var prop = getNamedProp(propName);
+		if (prop == null || prop.animation == null) return;
+
+		prop.playAnimation(animName, true);
+	}
+
+	function applyCharacterLighting(character, isPlayer:Bool)
+	{
+		var lightAngle = isPlayer ? 135 : 45; // upper-left for BF, upper-right for Dad
+		applyTopLight(character, isPlayer, lightAngle);
+	}
+
+	function applyTopLight(character, isPlayer:Bool, lightAngle:Float)
+	{
+		var rim = new DropShadowShader();
+		rim.color = 0xFF594E1A;
+		rim.angle = lightAngle;
+		rim.strength = 1;
+		rim.distance = 14;
+		character.shader = rim;
+		rim.attachedSprite = character;
+
+		character.animation.onFrameChange.add(function()
+		{
+			if (isPlayer)
+			{
+				var bf = getBoyfriend();
+				if (bf != null) rim.updateFrameInfo(bf.frame);
+			}
+			else
+			{
+				var dad = getDad();
+				if (dad != null) rim.updateFrameInfo(dad.frame);
+			}
+		});
+	}
+
+	override public function onSongStart(event)
+	{
+		super.onSongStart(event);
+		applyMetroDark();
+	}
+
+	override public function onUpdate(event)
+	{
+		super.onUpdate(event);
+		if (metroDarkCam == null) applyMetroDark();
+	}
+
+	override public function onSongRetry(event)
+	{
+		super.onSongRetry(event);
+		applyMetroDark();
+	}
+
+	override public function onDestroy(event)
+	{
+		clearMetroDark();
+		super.onDestroy(event);
+	}
+
+	function applyMetroDark()
+	{
+		var state = PlayState.instance;
+		if (state == null || state.camGame == null) return;
+
+		if (metroDarkFilter == null)
+		{
+			metroDarkShader = new AdjustColorShader();
+			metroDarkShader.brightness = -20;
+			metroDarkFilter = new ShaderFilter(metroDarkShader);
+		}
+
+		metroDarkCam = state.camGame;
+		metroDarkCam.filters = [metroDarkFilter];
+	}
+
+	function clearMetroDark()
+	{
+		if (metroDarkCam == null) return;
+
+		metroDarkCam.filters = [];
+		metroDarkCam = null;
+	}
+}

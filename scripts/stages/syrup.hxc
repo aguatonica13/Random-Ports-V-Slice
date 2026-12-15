@@ -1,0 +1,218 @@
+import funkin.Paths;
+import funkin.Conductor;
+import funkin.play.PlayState;
+import funkin.play.stage.Stage;
+import funkin.graphics.FunkinSprite;
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.math.FlxPoint;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxColor;
+import flixel.util.FlxStringUtil;
+import openfl.display.BlendMode;
+
+/**
+ * Syrup stage, ported from Foddian Funkin' (stages/syrupstage.lua).
+ *
+ * buildStage builds the flat sky, the sun glow, the bomb and the clock.
+ * A FlxG postUpdate listener drifts the ship, moves the clock and hides Girlfriend.
+ */
+class SyrupStage extends Stage
+{
+	var sky:FunkinSprite = null;
+	var sun:FunkinSprite = null;
+	var bomb:FunkinSprite = null;
+	var ship:Dynamic = null;
+	var timerText:FlxText = null;
+	var bombScreen:FlxPoint = null;
+	var lastSecond:Int = -1;
+	var lastSize:Int = -1;
+	var scoreHidden:Bool = false;
+	var frameBound:Bool = false;
+
+	public function new()
+	{
+		super('syrup');
+	}
+
+	function buildStage():Void
+	{
+		super.buildStage();
+
+		sky = new FunkinSprite(-300, -300);
+		sky.makeGraphic(1920, 1080, 0xFFA5E9FF);
+		sky.scrollFactor.set(0, 0);
+		sky.zIndex = 1;
+		add(sky);
+
+		sun = new FunkinSprite(-508, -738);
+		sun.loadGraphic(Paths.image('stages/syrup/glowsky'));
+		sun.scrollFactor.set(0, 0);
+		sun.blend = BlendMode.ADD;
+		sun.zIndex = 500;
+		add(sun);
+
+		bomb = new FunkinSprite(480.4, 720.6);
+		bomb.frames = Paths.getSparrowAtlas('stages/syrup/bomb');
+		bomb.animation.addByPrefix('fuse', 'bomb0', 24, true);
+		bomb.animation.play('fuse');
+		bomb.zIndex = 70;
+		add(bomb);
+
+		ship = getNamedProp('ship');
+		if (ship == null) ship = findProp('ship');
+
+		bombScreen = FlxPoint.get();
+
+		if (PlayState.instance != null) buildTimer();
+		bindFrame();
+	}
+
+	override function onSongStart(event)
+	{
+		super.onSongStart(event);
+		ship = getNamedProp('ship');
+		if (ship == null) ship = findProp('ship');
+		buildTimer();
+		bindFrame();
+	}
+
+	function buildTimer():Void
+	{
+		if (timerText != null) return;
+
+		var state:PlayState = PlayState.instance;
+		if (state == null) return;
+
+		timerText = new FlxText(0, 0, 0, '0:00', 70);
+		timerText.setFormat(Paths.font('flash.ttf'), 70, 0xFFFFFFFF, 'left', FlxTextBorderStyle.OUTLINE, 0xFF000000);
+		timerText.zIndex = 3000000;
+		state.add(timerText);
+		timerText.cameras = [state.camHUD];
+		state.refresh();
+		lastSize = 0;
+		positionTimer();
+	}
+
+	function bindFrame():Void
+	{
+		if (frameBound) return;
+		try
+		{
+			FlxG.signals.postUpdate.add(onFrame);
+			frameBound = true;
+		}
+		catch (e:Dynamic) {}
+	}
+
+	function onFrame():Void
+	{
+		var state:PlayState = PlayState.instance;
+		if (state == null) return;
+
+		// The ship drifts left one half pixel a frame, like the original.
+		if (ship == null || ship.x == null) ship = findProp('ship');
+		if (ship != null)
+		{
+			try { ship.x -= 0.5; } catch (e:Dynamic) {}
+		}
+
+		if (timerText == null) buildTimer();
+		updateTimer();
+
+		// The original hides Girlfriend on every frame.
+		var gf:Dynamic = null;
+		try { gf = getGirlfriend(); } catch (e:Dynamic) {}
+		if (gf != null) { try { gf.visible = false; } catch (e:Dynamic) {} }
+
+		if (!scoreHidden) hideScore();
+	}
+
+	/** Looks through the stage props for one with this name. */
+	function findProp(propName:String):Dynamic
+	{
+		try
+		{
+			for (member in members)
+			{
+				var n:Dynamic = null;
+				try { n = Reflect.field(member, 'name'); } catch (e:Dynamic) {}
+				if (n != null && Std.string(n) == propName) return member;
+			}
+		}
+		catch (e:Dynamic) {}
+		return null;
+	}
+
+	/** The clock sits over the bomb, bottom centre of the 4:3 area. */
+	function positionTimer():Void
+	{
+		if (timerText == null) return;
+
+		var state:PlayState = PlayState.instance;
+		if (state == null) return;
+
+		var zoom:Float = 1;
+		try { zoom = state.camGame.zoom; } catch (e:Dynamic) {}
+
+		var size:Int = Std.int(64 * zoom);
+		if (size < 40) size = 40;
+		if (size > 96) size = 96;
+
+		if (size != lastSize)
+		{
+			lastSize = size;
+			timerText.setFormat(Paths.font('flash.ttf'), size, 0xFFFFFFFF, 'left', FlxTextBorderStyle.OUTLINE, 0xFF000000);
+		}
+
+		timerText.setPosition(520, 600);
+	}
+
+	function updateTimer():Void
+	{
+		if (timerText == null) return;
+
+		var position:Float = 0;
+		try { position = Conductor.instance.songPosition; } catch (e:Dynamic) { return; }
+
+		var length:Float = 0;
+		try { length = Conductor.instance.songLength; } catch (e:Dynamic) {}
+
+		var left:Float = length - position;
+		if (left < 0) left = 0;
+
+		var second:Int = Std.int(left / 1000);
+		if (second == lastSecond) return;
+
+		lastSecond = second;
+		timerText.text = FlxStringUtil.formatTime(second, false);
+	}
+
+	/** The original hides the score text and the time bar. */
+	function hideScore():Void
+	{
+		var state:PlayState = PlayState.instance;
+		if (state == null) return;
+
+		var scoreText:Dynamic = null;
+		try { scoreText = Reflect.field(state, 'scoreText'); } catch (e:Dynamic) {}
+		if (scoreText != null)
+		{
+			scoreHidden = true;
+			try { scoreText.visible = false; } catch (e:Dynamic) {}
+			try { scoreText.alpha = 0; } catch (e:Dynamic) {}
+		}
+
+		var timeBar:Dynamic = null;
+		try { timeBar = Reflect.field(state, 'timeBar'); } catch (e:Dynamic) {}
+		if (timeBar != null) { try { timeBar.visible = false; } catch (e:Dynamic) {} }
+
+		for (field in ['timeText', 'timeTxt'])
+		{
+			var timeText:Dynamic = null;
+			try { timeText = Reflect.field(state, field); } catch (e:Dynamic) {}
+			if (timeText != null) { try { timeText.visible = false; } catch (e:Dynamic) {} }
+		}
+	}
+}

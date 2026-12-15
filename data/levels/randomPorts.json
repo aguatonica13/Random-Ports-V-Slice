@@ -1,0 +1,19 @@
+{
+	"version": "1.0.0",
+	"titleAsset": "storymenu/titles/week1",
+	"props": [],
+	"capsule": {
+		"offsets": [
+			25,
+			0
+		],
+		"name": "random ports"
+	},
+	"background": "#F9CF51",
+	"songs": [
+		"syrup",
+		"groovin"
+	],
+	"visible": true,
+	"name": "RANDOM PORTS"
+}

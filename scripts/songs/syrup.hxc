@@ -1,0 +1,337 @@
+import funkin.Paths;
+import funkin.Conductor;
+import funkin.play.PlayState;
+import funkin.play.song.Song;
+import funkin.graphics.FunkinSprite;
+import flixel.FlxG;
+import flixel.FlxCamera;
+import flixel.FlxSprite;
+import flixel.util.FlxColor;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+
+/**
+ * Syrup song script, ported from Foddian Funkin' (data/syrup/script.lua).
+ *
+ * - Limits the screen to the original 4:3 area with black side bars.
+ * - Puts the strumlines where the original 960x720 screen puts them.
+ * - Snaps the camera to the singer, like the original cameraSpeed=999.
+ * - Ports the Psych defaultCamZoom smooth zoom, because this engine
+ *   changes the zoom in one frame.
+ * - Blows Chris's health icon off the screen at the last section.
+ */
+class SyrupSong extends Song
+{
+	// Psych defaultCamZoom values, in the same order as the original chart.
+	var zoomTimes:Array<Float> = [15937.5, 23437.5, 30937.5, 32812.5, 34687.5, 36562.5, 38437.5, 42187.5, 45000, 45937.5, 60937.5, 68437.5, 75937.5, 76406.25];
+	var zoomValues:Array<Float> = [1.0, 0.8, 0.9, 1.0, 1.2, 1.4, 0.8, 0.9, 1.6, 1.0, 0.8, 0.9, 1.2, 1.0];
+	var baseZoom:Float = 0.8;
+	var curZoom:Float = 0.8;
+
+	var owner:PlayState = null;
+	var barsFor:PlayState = null;
+	var leftBar:FlxSprite = null;
+	var rightBar:FlxSprite = null;
+	var barCam:FlxCamera = null;
+	var explosion:FunkinSprite = null;
+	var blownUp:Bool = false;
+	var currentStep:Int = 0;
+	var frameBound:Bool = false;
+
+	public function new()
+	{
+		super('syrup');
+	}
+
+	override public function onCreate(event)
+	{
+		super.onCreate(event);
+		blownUp = false;
+		currentStep = 0;
+		curZoom = baseZoom;
+		buildExplosion();
+		buildBars();
+		moveStrumlines();
+		bindFrame();
+	}
+
+	override public function onSongRetry(event)
+	{
+		super.onSongRetry(event);
+		blownUp = false;
+		currentStep = 0;
+		curZoom = baseZoom;
+		removeBars();
+		buildExplosion();
+		buildBars();
+		moveStrumlines();
+		bindFrame();
+	}
+
+	override public function onCountdownStart(event)
+	{
+		super.onCountdownStart(event);
+		buildExplosion();
+		buildBars();
+		moveStrumlines();
+		bindFrame();
+	}
+
+	override public function onSongStart(event)
+	{
+		super.onSongStart(event);
+		buildExplosion();
+		buildBars();
+		moveStrumlines();
+		bindFrame();
+	}
+
+	override public function onStepHit(event)
+	{
+		super.onStepHit(event);
+
+		try { currentStep = event.step; } catch (e:Dynamic) { return; }
+
+		if (currentStep == 962) blowChrisIconAway();
+		else if (currentStep == 966) dropChrisIcon();
+	}
+
+	function bindFrame():Void
+	{
+		if (frameBound) return;
+		try
+		{
+			FlxG.signals.postUpdate.add(onFrame);
+			frameBound = true;
+		}
+		catch (e:Dynamic) {}
+	}
+
+	function onFrame():Void
+	{
+		var state:PlayState = PlayState.instance;
+		if (state == null) return;
+
+		// The engine lerps the camera to the singer. The original snaps
+		// (cameraSpeed 999), so the follow must be instant.
+		try { state.camGame.followLerp = 1.0; } catch (e:Dynamic) {}
+
+		applyZoom(state);
+
+		if (explosion != null)
+		{
+			try { explosion.alpha = (currentStep >= 962) ? 1 : 0; } catch (e:Dynamic) {}
+		}
+
+		moveStrumlines();
+
+		if (barsFor == state && leftBar != null && rightBar != null && leftBar.exists)
+		{
+			try { leftBar.zIndex = 3000000; rightBar.zIndex = 3000000; } catch (e:Dynamic) {}
+			try { leftBar.cameras = [barCam]; rightBar.cameras = [barCam]; } catch (e:Dynamic) {}
+		}
+
+		if (!blownUp || currentStep < 962) return;
+
+		var icon:Dynamic = getIcon(state);
+		if (icon != null)
+		{
+			try { icon.angle -= 5; } catch (e:Dynamic) {}
+		}
+
+		try { state.camHUD.shake(0.001, 1); } catch (e:Dynamic) {}
+	}
+
+	/**
+	 * Psych moves defaultCamZoom with a lerp every frame. This engine sets the
+	 * zoom in one frame, so this reads the song time and lerps toward the value,
+	 * then writes it to the camera zoom the engine uses.
+	 */
+	function applyZoom(state:PlayState):Void
+	{
+		var position:Float = 0;
+		try { position = Conductor.instance.songPosition; } catch (e:Dynamic) { return; }
+
+		var target:Float = baseZoom;
+		for (i in 0...zoomTimes.length)
+		{
+			if (position >= zoomTimes[i]) target = zoomValues[i];
+		}
+
+		var dt:Float = 0.016;
+		try { dt = FlxG.elapsed; } catch (e:Dynamic) {}
+		if (dt > 0.1) dt = 0.1;
+
+		curZoom += (target - curZoom) * Math.min(1, dt * 4.0);
+
+		var zoom:Float = curZoom;
+		if (zoom < 0.1) zoom = 0.1;
+
+		try { state.currentCameraZoom = zoom; } catch (e:Dynamic) {}
+		try { state.camGame.zoom = zoom; } catch (e:Dynamic) {}
+	}
+
+	function blowChrisIconAway():Void
+	{
+		var state:PlayState = PlayState.instance;
+		if (state == null) return;
+
+		blownUp = true;
+
+		if (explosion != null)
+		{
+			var anim:Dynamic = null;
+			try { anim = explosion.animation; } catch (e:Dynamic) {}
+			if (anim != null) anim.play('boom', true);
+			explosion.alpha = 1;
+		}
+
+		var icon:Dynamic = getIcon(state);
+		if (icon != null)
+		{
+			try
+			{
+				FlxTween.tween(icon, {y: icon.y - 60}, 0.8, {ease: FlxEase.cubeOut});
+				FlxTween.tween(icon, {x: icon.x + 200}, 1.0, {ease: FlxEase.cubeOut});
+			}
+			catch (e:Dynamic) {}
+		}
+
+		try { state.camHUD.shake(0.02, 0.5); } catch (e:Dynamic) {}
+	}
+
+	function dropChrisIcon():Void
+	{
+		var state:PlayState = PlayState.instance;
+		if (state == null) return;
+
+		var icon:Dynamic = getIcon(state);
+		if (icon == null) return;
+
+		try { FlxTween.tween(icon, {y: 933.7}, 1.0, {ease: FlxEase.cubeIn}); }
+		catch (e:Dynamic) {}
+	}
+
+	/** Black bars on their own camera, so the HUD bop cannot move them. */
+	function buildBars():Void
+	{
+		var state:PlayState = PlayState.instance;
+		if (state == null) return;
+
+		var offset:Float = (FlxG.width - FlxG.height * (960.0 / 720.0)) / 2;
+		if (offset <= 0) return;
+
+		if (barsFor == state && leftBar != null && rightBar != null && leftBar.exists && rightBar.exists)
+		{
+			try { leftBar.cameras = [barCam]; rightBar.cameras = [barCam]; } catch (e:Dynamic) {}
+			return;
+		}
+
+		removeBars();
+
+		if (barCam == null)
+		{
+			barCam = new FlxCamera(0, 0, FlxG.width, FlxG.height, 1);
+			try { barCam.bgColor = FlxColor.TRANSPARENT; } catch (e:Dynamic) {}
+			try { FlxG.cameras.add(barCam, false); } catch (e:Dynamic) {}
+		}
+
+		leftBar = new FlxSprite(0, 0).makeGraphic(Std.int(offset), FlxG.height, FlxColor.BLACK);
+		rightBar = new FlxSprite(FlxG.width - offset, 0).makeGraphic(Std.int(offset), FlxG.height, FlxColor.BLACK);
+
+		for (bar in [leftBar, rightBar])
+		{
+			bar.scrollFactor.set(0, 0);
+			bar.zIndex = 3000000;
+			try { bar.cameras = [barCam]; } catch (e:Dynamic) {}
+			state.add(bar);
+		}
+
+		barsFor = state;
+		try { state.refresh(); } catch (e:Dynamic) {}
+	}
+
+	function removeBars():Void
+	{
+		if (leftBar != null && leftBar.exists)
+		{
+			try { if (barsFor != null) barsFor.remove(leftBar, true); } catch (e:Dynamic) {}
+			try { leftBar.destroy(); } catch (e:Dynamic) {}
+		}
+		if (rightBar != null && rightBar.exists)
+		{
+			try { if (barsFor != null) barsFor.remove(rightBar, true); } catch (e:Dynamic) {}
+			try { rightBar.destroy(); } catch (e:Dynamic) {}
+		}
+		leftBar = null;
+		rightBar = null;
+		if (barCam != null)
+		{
+			try { FlxG.cameras.remove(barCam); } catch (e:Dynamic) {}
+			barCam = null;
+		}
+		barsFor = null;
+	}
+
+	/**
+	 * The original 960x720 screen puts the first opponent lane at x=40 and the
+	 * first player lane at x=540. The 4:3 area starts at x=160 here, and the
+	 * lane is 112 wide, so the lane group starts 56 pixels before that point.
+	 */
+	function moveStrumlines():Void
+	{
+		var state:PlayState = PlayState.instance;
+		if (state == null) return;
+
+		var player:Dynamic = null;
+		var opponent:Dynamic = null;
+		try { player = state.playerStrumline; } catch (e:Dynamic) {}
+		try { opponent = state.opponentStrumline; } catch (e:Dynamic) {}
+		if (player == null) { try { player = state.strumlinePlayer; } catch (e:Dynamic) {} }
+		if (opponent == null) { try { opponent = state.strumlineOpponent; } catch (e:Dynamic) {} }
+
+		if (player != null) { try { player.x = 648; player.y = 50; } catch (e:Dynamic) {} }
+		if (opponent != null) { try { opponent.x = 144; opponent.y = 50; } catch (e:Dynamic) {} }
+	}
+
+	function buildExplosion():Void
+	{
+		var state:PlayState = PlayState.instance;
+		if (state == null) return;
+
+		if (explosion != null && owner == state)
+		{
+			if (explosion.exists) return;
+		}
+
+		if (explosion != null)
+		{
+			try { state.remove(explosion, true); } catch (e:Dynamic) {}
+			try { explosion.destroy(); } catch (e:Dynamic) {}
+			explosion = null;
+		}
+
+		owner = state;
+
+		explosion = new FunkinSprite(34, -37);
+		explosion.frames = Paths.getSparrowAtlas('stages/syrup/explosionLMAO');
+		var anim:Dynamic = explosion.animation;
+		anim.addByPrefix('boom', 'explosio', 24, true);
+		explosion.scale.set(4, 4);
+		explosion.updateHitbox();
+		explosion.alpha = 0;
+		explosion.zIndex = 2000000;
+
+		try { explosion.cameras = [state.camHUD]; } catch (e:Dynamic) {}
+
+		state.add(explosion);
+		try { state.refresh(); } catch (e:Dynamic) {}
+	}
+
+	function getIcon(state:PlayState):Dynamic
+	{
+		var icon:Dynamic = null;
+		try { icon = state.iconP2; } catch (e:Dynamic) {}
+		return icon;
+	}
+}

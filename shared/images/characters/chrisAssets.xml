@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="chrisAssets.png">
+	<!-- Created with Adobe Animate version 21.0.5.40714 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="chris down0000" x="2" y="2" width="445" height="575" frameX="-5" frameY="-11" frameWidth="468" frameHeight="586"/>
+	<SubTexture name="chris down0001" x="2" y="2" width="445" height="575" frameX="-5" frameY="-11" frameWidth="468" frameHeight="586"/>
+	<SubTexture name="chris down0002" x="449" y="2" width="468" height="586"/>
+	<SubTexture name="chris down0003" x="449" y="2" width="468" height="586"/>
+	<SubTexture name="chris down0004" x="449" y="2" width="468" height="586"/>
+	<SubTexture name="chris down0005" x="449" y="2" width="468" height="586"/>
+	<SubTexture name="chris down0006" x="449" y="2" width="468" height="586"/>
+	<SubTexture name="chris down0007" x="449" y="2" width="468" height="586"/>
+	<SubTexture name="chris down0008" x="449" y="2" width="468" height="586"/>
+	<SubTexture name="chris down0009" x="449" y="2" width="468" height="586"/>
+	<SubTexture name="chris down0010" x="449" y="2" width="468" height="586"/>
+	<SubTexture name="chris down0011" x="449" y="2" width="468" height="586"/>
+	<SubTexture name="chris down0012" x="449" y="2" width="468" height="586"/>
+	<SubTexture name="chris down0013" x="449" y="2" width="468" height="586"/>
+	<SubTexture name="chris idle0000" x="919" y="2" width="473" height="644" frameX="-17" frameY="-9" frameWidth="496" frameHeight="653"/>
+	<SubTexture name="chris idle0001" x="919" y="2" width="473" height="644" frameX="-17" frameY="-9" frameWidth="496" frameHeight="653"/>
+	<SubTexture name="chris idle0002" x="1394" y="2" width="481" height="646" frameX="-15" frameY="-7" frameWidth="496" frameHeight="653"/>
+	<SubTexture name="chris idle0003" x="1394" y="2" width="481" height="646" frameX="-15" frameY="-7" frameWidth="496" frameHeight="653"/>
+	<SubTexture name="chris idle0004" x="1877" y="2" width="462" height="651" frameX="-8" frameY="-2" frameWidth="496" frameHeight="653"/>
+	<SubTexture name="chris idle0005" x="1877" y="2" width="462" height="651" frameX="-8" frameY="-2" frameWidth="496" frameHeight="653"/>
+	<SubTexture name="chris idle0006" x="2341" y="2" width="459" height="653" frameX="-1" frameY="0" frameWidth="496" frameHeight="653"/>
+	<SubTexture name="chris idle0007" x="2341" y="2" width="459" height="653" frameX="-1" frameY="0" frameWidth="496" frameHeight="653"/>
+	<SubTexture name="chris idle0008" x="2802" y="2" width="455" height="653" frameX="0" frameY="0" frameWidth="496" frameHeight="653"/>
+	<SubTexture name="chris idle0009" x="2802" y="2" width="455" height="653" frameX="0" frameY="0" frameWidth="496" frameHeight="653"/>
+	<SubTexture name="chris idle0010" x="3259" y="2" width="455" height="653" frameX="0" frameY="0" frameWidth="496" frameHeight="653"/>
+	<SubTexture name="chris idle0011" x="3259" y="2" width="455" height="653" frameX="0" frameY="0" frameWidth="496" frameHeight="653"/>
+	<SubTexture name="chris idle0012" x="3259" y="2" width="455" height="653" frameX="0" frameY="0" frameWidth="496" frameHeight="653"/>
+	<SubTexture name="chris idle0013" x="3259" y="2" width="455" height="653" frameX="0" frameY="0" frameWidth="496" frameHeight="653"/>
+	<SubTexture name="chris laugh0000" x="2" y="657" width="414" height="582" frameX="0" frameY="0" frameWidth="422" frameHeight="582"/>
+	<SubTexture name="chris laugh0001" x="2" y="657" width="414" height="582" frameX="0" frameY="0" frameWidth="422" frameHeight="582"/>
+	<SubTexture name="chris laugh0002" x="418" y="657" width="422" height="579" frameX="0" frameY="-3" frameWidth="422" frameHeight="582"/>
+	<SubTexture name="chris laugh0003" x="418" y="657" width="422" height="579" frameX="0" frameY="-3" frameWidth="422" frameHeight="582"/>
+	<SubTexture name="chris laugh0004" x="418" y="657" width="422" height="579" frameX="0" frameY="-3" frameWidth="422" frameHeight="582"/>
+	<SubTexture name="chris laugh0005" x="418" y="657" width="422" height="579" frameX="0" frameY="-3" frameWidth="422" frameHeight="582"/>
+	<SubTexture name="chris laugh0006" x="418" y="657" width="422" height="579" frameX="0" frameY="-3" frameWidth="422" frameHeight="582"/>
+	<SubTexture name="chris laugh0007" x="418" y="657" width="422" height="579" frameX="0" frameY="-3" frameWidth="422" frameHeight="582"/>
+	<SubTexture name="chris laugh0008" x="418" y="657" width="422" height="579" frameX="0" frameY="-3" frameWidth="422" frameHeight="582"/>
+	<SubTexture name="chris laugh0009" x="418" y="657" width="422" height="579" frameX="0" frameY="-3" frameWidth="422" frameHeight="582"/>
+	<SubTexture name="chris laugh0010" x="418" y="657" width="422" height="579" frameX="0" frameY="-3" frameWidth="422" frameHeight="582"/>
+	<SubTexture name="chris laugh0011" x="418" y="657" width="422" height="579" frameX="0" frameY="-3" frameWidth="422" frameHeight="582"/>
+	<SubTexture name="chris laugh0012" x="418" y="657" width="422" height="579" frameX="0" frameY="-3" frameWidth="422" frameHeight="582"/>
+	<SubTexture name="chris laugh0013" x="418" y="657" width="422" height="579" frameX="0" frameY="-3" frameWidth="422" frameHeight="582"/>
+	<SubTexture name="chris left0000" x="842" y="657" width="490" height="669"/>
+	<SubTexture name="chris left0001" x="842" y="657" width="490" height="669"/>
+	<SubTexture name="chris left0002" x="1334" y="657" width="474" height="665" frameX="-3" frameY="-4" frameWidth="490" frameHeight="669"/>
+	<SubTexture name="chris left0003" x="1334" y="657" width="474" height="665" frameX="-3" frameY="-4" frameWidth="490" frameHeight="669"/>
+	<SubTexture name="chris left0004" x="1334" y="657" width="474" height="665" frameX="-3" frameY="-4" frameWidth="490" frameHeight="669"/>
+	<SubTexture name="chris left0005" x="1334" y="657" width="474" height="665" frameX="-3" frameY="-4" frameWidth="490" frameHeight="669"/>
+	<SubTexture name="chris left0006" x="1334" y="657" width="474" height="665" frameX="-3" frameY="-4" frameWidth="490" frameHeight="669"/>
+	<SubTexture name="chris left0007" x="1334" y="657" width="474" height="665" frameX="-3" frameY="-4" frameWidth="490" frameHeight="669"/>
+	<SubTexture name="chris left0008" x="1334" y="657" width="474" height="665" frameX="-3" frameY="-4" frameWidth="490" frameHeight="669"/>
+	<SubTexture name="chris left0009" x="1334" y="657" width="474" height="665" frameX="-3" frameY="-4" frameWidth="490" frameHeight="669"/>
+	<SubTexture name="chris left0010" x="1334" y="657" width="474" height="665" frameX="-3" frameY="-4" frameWidth="490" frameHeight="669"/>
+	<SubTexture name="chris left0011" x="1334" y="657" width="474" height="665" frameX="-3" frameY="-4" frameWidth="490" frameHeight="669"/>
+	<SubTexture name="chris left0012" x="1334" y="657" width="474" height="665" frameX="-3" frameY="-4" frameWidth="490" frameHeight="669"/>
+	<SubTexture name="chris left0013" x="1334" y="657" width="474" height="665" frameX="-3" frameY="-4" frameWidth="490" frameHeight="669"/>
+	<SubTexture name="chris right0000" x="1810" y="657" width="416" height="632" frameX="-2" frameY="0" frameWidth="418" frameHeight="632"/>
+	<SubTexture name="chris right0001" x="1810" y="657" width="416" height="632" frameX="-2" frameY="0" frameWidth="418" frameHeight="632"/>
+	<SubTexture name="chris right0002" x="2228" y="657" width="411" height="632" frameX="0" frameY="0" frameWidth="418" frameHeight="632"/>
+	<SubTexture name="chris right0003" x="2228" y="657" width="411" height="632" frameX="0" frameY="0" frameWidth="418" frameHeight="632"/>
+	<SubTexture name="chris right0004" x="2228" y="657" width="411" height="632" frameX="0" frameY="0" frameWidth="418" frameHeight="632"/>
+	<SubTexture name="chris right0005" x="2228" y="657" width="411" height="632" frameX="0" frameY="0" frameWidth="418" frameHeight="632"/>
+	<SubTexture name="chris right0006" x="2228" y="657" width="411" height="632" frameX="0" frameY="0" frameWidth="418" frameHeight="632"/>
+	<SubTexture name="chris right0007" x="2228" y="657" width="411" height="632" frameX="0" frameY="0" frameWidth="418" frameHeight="632"/>
+	<SubTexture name="chris right0008" x="2228" y="657" width="411" height="632" frameX="0" frameY="0" frameWidth="418" frameHeight="632"/>
+	<SubTexture name="chris right0009" x="2228" y="657" width="411" height="632" frameX="0" frameY="0" frameWidth="418" frameHeight="632"/>
+	<SubTexture name="chris right0010" x="2228" y="657" width="411" height="632" frameX="0" frameY="0" frameWidth="418" frameHeight="632"/>
+	<SubTexture name="chris right0011" x="2228" y="657" width="411" height="632" frameX="0" frameY="0" frameWidth="418" frameHeight="632"/>
+	<SubTexture name="chris right0012" x="2228" y="657" width="411" height="632" frameX="0" frameY="0" frameWidth="418" frameHeight="632"/>
+	<SubTexture name="chris right0013" x="2228" y="657" width="411" height="632" frameX="0" frameY="0" frameWidth="418" frameHeight="632"/>
+	<SubTexture name="chris right0014" x="2228" y="657" width="411" height="632" frameX="0" frameY="0" frameWidth="418" frameHeight="632"/>
+	<SubTexture name="chris up0000" x="2641" y="657" width="392" height="705" frameX="-7" frameY="0" frameWidth="399" frameHeight="705"/>
+	<SubTexture name="chris up0001" x="2641" y="657" width="392" height="705" frameX="-7" frameY="0" frameWidth="399" frameHeight="705"/>
+	<SubTexture name="chris up0002" x="3035" y="657" width="396" height="693" frameX="0" frameY="-12" frameWidth="399" frameHeight="705"/>
+	<SubTexture name="chris up0003" x="3035" y="657" width="396" height="693" frameX="0" frameY="-12" frameWidth="399" frameHeight="705"/>
+	<SubTexture name="chris up0004" x="3035" y="657" width="396" height="693" frameX="0" frameY="-12" frameWidth="399" frameHeight="705"/>
+	<SubTexture name="chris up0005" x="3035" y="657" width="396" height="693" frameX="0" frameY="-12" frameWidth="399" frameHeight="705"/>
+	<SubTexture name="chris up0006" x="3035" y="657" width="396" height="693" frameX="0" frameY="-12" frameWidth="399" frameHeight="705"/>
+	<SubTexture name="chris up0007" x="3035" y="657" width="396" height="693" frameX="0" frameY="-12" frameWidth="399" frameHeight="705"/>
+	<SubTexture name="chris up0008" x="3035" y="657" width="396" height="693" frameX="0" frameY="-12" frameWidth="399" frameHeight="705"/>
+	<SubTexture name="chris up0009" x="3035" y="657" width="396" height="693" frameX="0" frameY="-12" frameWidth="399" frameHeight="705"/>
+	<SubTexture name="chris up0010" x="3035" y="657" width="396" height="693" frameX="0" frameY="-12" frameWidth="399" frameHeight="705"/>
+	<SubTexture name="chris up0011" x="3035" y="657" width="396" height="693" frameX="0" frameY="-12" frameWidth="399" frameHeight="705"/>
+	<SubTexture name="chris up0012" x="3035" y="657" width="396" height="693" frameX="0" frameY="-12" frameWidth="399" frameHeight="705"/>
+	<SubTexture name="chris up0013" x="3035" y="657" width="396" height="693" frameX="0" frameY="-12" frameWidth="399" frameHeight="705"/>
+</TextureAtlas>

@@ -1,0 +1,268 @@
+import funkin.play.song.Song;
+import funkin.play.PlayState;
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.util.FlxColor;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.util.FlxSpriteUtil;
+import funkin.Conductor;
+
+class Groovin extends Song
+{
+	var topBar:FlxSprite = null;
+	var bottomBar:FlxSprite = null;
+	var barState:PlayState = null;
+	var burstParticles:Array<FlxSprite> = [];
+	var burstSpawned:Bool = false;
+
+	public function new()
+	{
+		super('groovin');
+	}
+
+	override public function onCountdownStart(event)
+	{
+		createBars();
+	}
+
+	override public function onSongStart(event)
+	{
+		createBars();
+	}
+
+	function createBars()
+	{
+		var state = PlayState.instance;
+		if (state == null) return;
+		if (topBar != null && bottomBar != null && barState == state)
+		{
+			showBars();
+			return;
+		}
+
+		if (barState != state)
+		{
+			burstParticles = [];
+			burstSpawned = false;
+		}
+
+		barState = state;
+		topBar = new FlxSprite(0, -100).makeGraphic(FlxG.width, 100, FlxColor.BLACK);
+		bottomBar = new FlxSprite(0, FlxG.height).makeGraphic(FlxG.width, 100, FlxColor.BLACK);
+
+		topBar.scrollFactor.set(0, 0);
+		bottomBar.scrollFactor.set(0, 0);
+		topBar.cameras = [state.camHUD];
+		bottomBar.cameras = [state.camHUD];
+		topBar.zIndex = -100000;
+		bottomBar.zIndex = -100000;
+		topBar.origin.set(0, 0);
+		bottomBar.origin.set(0, bottomBar.frameHeight);
+
+		state.add(topBar);
+		state.add(bottomBar);
+		showBars();
+	}
+
+	override public function onStepHit(event)
+	{
+		if (event.step == 1128)
+		{
+			openBarsForClose();
+		}
+		else if (event.step == 1136)
+		{
+			startClosingBars();
+		}
+		else if (event.step == 1152)
+		{
+			finishClosingBars();
+		}
+	}
+
+	override public function onSongEnd(event)
+	{
+		hideBars();
+		clearStarBurst();
+	}
+
+	function showBars()
+	{
+		if (topBar == null || bottomBar == null) return;
+
+		FlxTween.cancelTweensOf(topBar);
+		FlxTween.cancelTweensOf(bottomBar);
+		FlxTween.cancelTweensOf(topBar.scale);
+		FlxTween.cancelTweensOf(bottomBar.scale);
+		topBar.scale.y = 1;
+		bottomBar.scale.y = 1;
+		topBar.zIndex = -100000;
+		bottomBar.zIndex = -100000;
+		if (barState != null) barState.refresh();
+		FlxTween.tween(topBar, {y: 0}, 0.5, {ease: FlxEase.quadOut});
+		FlxTween.tween(bottomBar, {y: FlxG.height - 100}, 0.5, {ease: FlxEase.quadOut});
+	}
+
+	function openBarsForClose()
+	{
+		if (topBar == null || bottomBar == null) return;
+
+		FlxTween.cancelTweensOf(topBar);
+		FlxTween.cancelTweensOf(bottomBar);
+		FlxTween.cancelTweensOf(topBar.scale);
+		FlxTween.cancelTweensOf(bottomBar.scale);
+
+		var openDuration = 8 * (Conductor.instance.stepLengthMs / 1000.0);
+		var clearedScale = 1.0 / topBar.frameHeight;
+
+		topBar.y = 0;
+		bottomBar.y = FlxG.height - bottomBar.frameHeight;
+
+		// Leave one pixel at each edge instead of taking the bars completely offscreen.
+		FlxTween.tween(topBar.scale, {y: clearedScale}, openDuration, {ease: FlxEase.quadInOut});
+		FlxTween.tween(bottomBar.scale, {y: clearedScale}, openDuration, {ease: FlxEase.quadInOut});
+	}
+
+	function startClosingBars()
+	{
+		if (topBar == null || bottomBar == null) return;
+
+		FlxTween.cancelTweensOf(topBar);
+		FlxTween.cancelTweensOf(bottomBar);
+		FlxTween.cancelTweensOf(topBar.scale);
+		FlxTween.cancelTweensOf(bottomBar.scale);
+
+		var closeDuration = 16 * (Conductor.instance.stepLengthMs / 1000.0);
+		var targetScale = (FlxG.height * 0.5) / topBar.frameHeight;
+		var clearedScale = 1.0 / topBar.frameHeight;
+
+		topBar.y = 0;
+		bottomBar.y = FlxG.height - bottomBar.frameHeight;
+		topBar.scale.y = clearedScale;
+		bottomBar.scale.y = clearedScale;
+
+		// The bars are down to a one-pixel edge, so raising them above the HUD is effectively invisible.
+		topBar.zIndex = 2000000;
+		bottomBar.zIndex = 2000000;
+		if (barState != null) barState.refresh();
+
+		FlxTween.tween(topBar.scale, {y: targetScale}, closeDuration, {ease: FlxEase.cubeIn});
+		FlxTween.tween(bottomBar.scale, {y: targetScale}, closeDuration, {ease: FlxEase.cubeIn});
+	}
+
+	function finishClosingBars()
+	{
+		if (topBar == null || bottomBar == null) return;
+
+		FlxTween.cancelTweensOf(topBar.scale);
+		FlxTween.cancelTweensOf(bottomBar.scale);
+
+		var targetScale = (FlxG.height * 0.5) / topBar.frameHeight;
+
+		topBar.y = 0;
+		bottomBar.y = FlxG.height - bottomBar.frameHeight;
+		topBar.scale.y = targetScale;
+		bottomBar.scale.y = targetScale;
+
+		spawnStarBurst();
+	}
+
+	function createSmallBurstShape(size, shapeType)
+	{
+		var particle = new FlxSprite();
+		particle.makeGraphic(size, size, FlxColor.TRANSPARENT, true);
+
+		if (shapeType == 0)
+		{
+			// Rounded plus.
+			var arm = size * 0.34;
+			FlxSpriteUtil.drawRoundRect(particle, size * 0.33, size * 0.04, size * 0.34, size * 0.92, arm, arm, FlxColor.WHITE);
+			FlxSpriteUtil.drawRoundRect(particle, size * 0.04, size * 0.33, size * 0.92, size * 0.34, arm, arm, FlxColor.WHITE);
+		}
+		else if (shapeType == 1)
+		{
+			// Rounded square.
+			FlxSpriteUtil.drawRoundRect(particle, size * 0.07, size * 0.07, size * 0.86, size * 0.86, size * 0.30, size * 0.30, FlxColor.WHITE);
+		}
+		else
+		{
+			// Soft, uneven blob.
+			FlxSpriteUtil.drawEllipse(particle, size * 0.05, size * 0.07, size * 0.90, size * 0.86, FlxColor.WHITE);
+			FlxSpriteUtil.drawCircle(particle, size * 0.72, size * 0.36, size * 0.23, FlxColor.WHITE);
+		}
+
+		particle.antialiasing = true;
+		return particle;
+	}
+
+	function spawnStarBurst()
+	{
+		if (barState == null || burstSpawned) return;
+		burstSpawned = true;
+
+		var centerX = FlxG.width * 0.5;
+		var centerY = FlxG.height * 0.5;
+
+		var particleCount:Int = 10;
+		var particleSize:Int = 8;
+
+		for (i in 0...particleCount)
+		{
+			var particle = createSmallBurstShape(particleSize, i % 3);
+			particle.scrollFactor.set(0, 0);
+			particle.cameras = [barState.camHUD];
+			particle.zIndex = 2000002;
+
+			// Every particle starts at the exact screen center.
+			particle.setPosition(centerX - particleSize * 0.5, centerY - particleSize * 0.5);
+			particle.angle = FlxG.random.float(0.0, 360.0);
+
+			// Launch only into the upper 180-degree arc.
+			var jumpAngle = FlxG.random.float(Math.PI, Math.PI * 2.0);
+			var jumpSpeed = FlxG.random.float(500.0, 800.0);
+			particle.velocity.set(Math.cos(jumpAngle) * jumpSpeed, Math.sin(jumpAngle) * jumpSpeed);
+			particle.acceleration.y = 420.0;
+
+			var spin = FlxG.random.float(-320.0, 320.0);
+			var spinDuration = FlxG.random.float(0.8, 1.4);
+			FlxTween.tween(particle, {angle: particle.angle + spin}, spinDuration, {ease: FlxEase.quadOut});
+
+			// Stay visible long enough to read as a burst, then vanish in midair.
+			FlxTween.tween(particle, {alpha: 0}, 0.4, {startDelay: 0.75, ease: FlxEase.quadIn});
+
+			burstParticles.push(particle);
+			barState.add(particle);
+		}
+
+		barState.refresh();
+	}
+
+	function clearStarBurst()
+	{
+		for (particle in burstParticles)
+		{
+			if (particle == null) continue;
+			FlxTween.cancelTweensOf(particle);
+			if (barState != null) barState.remove(particle, true);
+			particle.destroy();
+		}
+
+		burstParticles = [];
+		burstSpawned = false;
+	}
+
+	function hideBars()
+	{
+		if (topBar == null || bottomBar == null) return;
+
+		FlxTween.cancelTweensOf(topBar);
+		FlxTween.cancelTweensOf(bottomBar);
+		FlxTween.cancelTweensOf(topBar.scale);
+		FlxTween.cancelTweensOf(bottomBar.scale);
+		FlxTween.tween(topBar, {y: -100}, 0.35, {ease: FlxEase.quadIn});
+		FlxTween.tween(bottomBar, {y: FlxG.height}, 0.35, {ease: FlxEase.quadIn});
+		FlxTween.tween(topBar.scale, {y: 1}, 0.35, {ease: FlxEase.quadIn});
+		FlxTween.tween(bottomBar.scale, {y: 1}, 0.35, {ease: FlxEase.quadIn});
+	}
+}
