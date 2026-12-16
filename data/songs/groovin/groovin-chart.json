@@ -20,8 +20,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -33,9 +33,9 @@
    "e": "FocusCamera",
    "v": {
     "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "duration": 3,
+    "ease": "quad",
+    "easeDir": "Out",
     "x": 0,
     "y": 0
    }
@@ -45,7 +45,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -58,7 +58,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -71,7 +71,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -84,7 +84,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -97,8 +97,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -110,7 +110,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -123,7 +123,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -145,8 +145,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -159,8 +159,8 @@
    "v": {
     "char": 1,
     "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "ease": "sine",
+    "easeDir": "InOut",
     "x": 0,
     "y": 0
    }
@@ -170,7 +170,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -183,7 +183,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -196,7 +196,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -209,7 +209,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -222,8 +222,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -235,7 +235,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -248,7 +248,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -261,7 +261,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -283,8 +283,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -296,9 +296,9 @@
    "e": "FocusCamera",
    "v": {
     "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "duration": 3,
+    "ease": "quad",
+    "easeDir": "Out",
     "x": 0,
     "y": 0
    }
@@ -308,7 +308,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -321,7 +321,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -334,8 +334,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -347,7 +347,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -360,7 +360,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -382,8 +382,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -396,8 +396,8 @@
    "v": {
     "char": 1,
     "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "ease": "sine",
+    "easeDir": "InOut",
     "x": 0,
     "y": 0
    }
@@ -407,7 +407,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -420,7 +420,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -433,8 +433,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -446,7 +446,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -459,7 +459,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -472,7 +472,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -485,7 +485,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -498,7 +498,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -511,7 +511,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -533,8 +533,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -546,9 +546,9 @@
    "e": "FocusCamera",
    "v": {
     "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "duration": 3,
+    "ease": "quad",
+    "easeDir": "Out",
     "x": 0,
     "y": 0
    }
@@ -558,7 +558,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -572,8 +572,8 @@
    "v": {
     "char": 1,
     "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "ease": "sine",
+    "easeDir": "InOut",
     "x": 0,
     "y": 0
    }
@@ -583,7 +583,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -596,7 +596,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -609,7 +609,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -622,8 +622,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -635,9 +635,9 @@
    "e": "FocusCamera",
    "v": {
     "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "duration": 3,
+    "ease": "quad",
+    "easeDir": "Out",
     "x": 0,
     "y": 0
    }
@@ -647,7 +647,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -661,8 +661,8 @@
    "v": {
     "char": 1,
     "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "ease": "sine",
+    "easeDir": "InOut",
     "x": 0,
     "y": 0
    }
@@ -672,7 +672,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -685,7 +685,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -698,9 +698,9 @@
    "e": "FocusCamera",
    "v": {
     "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "duration": 3,
+    "ease": "quad",
+    "easeDir": "Out",
     "x": 0,
     "y": 0
    }
@@ -719,8 +719,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -732,7 +732,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -746,8 +746,8 @@
    "v": {
     "char": 1,
     "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "ease": "sine",
+    "easeDir": "InOut",
     "x": 0,
     "y": 0
    }
@@ -757,7 +757,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -770,7 +770,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -783,7 +783,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -796,8 +796,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -809,9 +809,9 @@
    "e": "FocusCamera",
    "v": {
     "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "duration": 3,
+    "ease": "quad",
+    "easeDir": "Out",
     "x": 0,
     "y": 0
    }
@@ -821,7 +821,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -834,7 +834,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -848,8 +848,8 @@
    "v": {
     "char": 1,
     "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "ease": "sine",
+    "easeDir": "InOut",
     "x": 0,
     "y": 0
    }
@@ -859,7 +859,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -872,7 +872,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -885,8 +885,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -898,9 +898,9 @@
    "e": "FocusCamera",
    "v": {
     "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "duration": 3,
+    "ease": "quad",
+    "easeDir": "Out",
     "x": 0,
     "y": 0
    }
@@ -910,7 +910,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -923,7 +923,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -936,7 +936,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -949,7 +949,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -962,7 +962,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -975,7 +975,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -997,8 +997,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -1010,7 +1010,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1023,7 +1023,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1036,7 +1036,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1050,8 +1050,8 @@
    "v": {
     "char": 1,
     "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "ease": "sine",
+    "easeDir": "InOut",
     "x": 0,
     "y": 0
    }
@@ -1061,8 +1061,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -1074,7 +1074,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1087,7 +1087,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1100,7 +1100,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1113,7 +1113,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1126,7 +1126,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1139,8 +1139,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -1152,7 +1152,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1165,7 +1165,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1178,7 +1178,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1191,7 +1191,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1213,8 +1213,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -1226,7 +1226,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1239,7 +1239,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1252,7 +1252,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1265,7 +1265,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1278,8 +1278,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -1291,7 +1291,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1304,7 +1304,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1317,7 +1317,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1339,8 +1339,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -1352,9 +1352,9 @@
    "e": "FocusCamera",
    "v": {
     "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "duration": 3,
+    "ease": "quad",
+    "easeDir": "Out",
     "x": 0,
     "y": 0
    }
@@ -1364,7 +1364,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1377,7 +1377,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1390,8 +1390,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -1403,7 +1403,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1416,7 +1416,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1429,7 +1429,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1442,7 +1442,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1464,8 +1464,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -1478,8 +1478,8 @@
    "v": {
     "char": 1,
     "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "ease": "sine",
+    "easeDir": "InOut",
     "x": 0,
     "y": 0
    }
@@ -1489,7 +1489,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1502,7 +1502,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1515,7 +1515,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1528,8 +1528,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -1541,9 +1541,9 @@
    "e": "FocusCamera",
    "v": {
     "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "duration": 3,
+    "ease": "quad",
+    "easeDir": "Out",
     "x": 0,
     "y": 0
    }
@@ -1553,7 +1553,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1566,7 +1566,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1579,7 +1579,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1592,7 +1592,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1605,7 +1605,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1627,8 +1627,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -1641,8 +1641,8 @@
    "v": {
     "char": 1,
     "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "ease": "sine",
+    "easeDir": "InOut",
     "x": 0,
     "y": 0
    }
@@ -1652,7 +1652,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1665,7 +1665,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1678,7 +1678,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1691,8 +1691,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -1704,7 +1704,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1717,7 +1717,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1739,8 +1739,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -1752,9 +1752,9 @@
    "e": "FocusCamera",
    "v": {
     "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "duration": 3,
+    "ease": "quad",
+    "easeDir": "Out",
     "x": 0,
     "y": 0
    }
@@ -1764,7 +1764,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1777,7 +1777,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1790,7 +1790,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1803,7 +1803,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1816,8 +1816,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -1829,7 +1829,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1842,7 +1842,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1855,7 +1855,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1868,7 +1868,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1881,7 +1881,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1903,8 +1903,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -1917,8 +1917,8 @@
    "v": {
     "char": 1,
     "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "ease": "sine",
+    "easeDir": "InOut",
     "x": 0,
     "y": 0
    }
@@ -1928,7 +1928,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1941,7 +1941,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1954,7 +1954,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1967,7 +1967,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -1980,8 +1980,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -1993,7 +1993,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2006,7 +2006,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2019,7 +2019,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2040,8 +2040,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -2053,7 +2053,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2066,9 +2066,9 @@
    "e": "FocusCamera",
    "v": {
     "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "duration": 3,
+    "ease": "quad",
+    "easeDir": "Out",
     "x": 0,
     "y": 0
    }
@@ -2078,7 +2078,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2091,7 +2091,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2104,7 +2104,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2117,7 +2117,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2139,8 +2139,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -2152,7 +2152,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2165,7 +2165,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2178,7 +2178,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2191,8 +2191,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -2205,8 +2205,8 @@
    "v": {
     "char": 1,
     "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "ease": "sine",
+    "easeDir": "InOut",
     "x": 0,
     "y": 0
    }
@@ -2216,7 +2216,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2229,7 +2229,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2242,7 +2242,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2255,7 +2255,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2268,7 +2268,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2290,8 +2290,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -2303,7 +2303,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2316,7 +2316,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2329,7 +2329,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2342,7 +2342,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2355,7 +2355,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2368,7 +2368,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2381,8 +2381,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -2394,7 +2394,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2407,7 +2407,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2420,7 +2420,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2442,8 +2442,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -2455,9 +2455,9 @@
    "e": "FocusCamera",
    "v": {
     "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "duration": 3,
+    "ease": "quad",
+    "easeDir": "Out",
     "x": 0,
     "y": 0
    }
@@ -2467,7 +2467,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2480,7 +2480,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2493,7 +2493,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2506,8 +2506,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -2520,8 +2520,8 @@
    "v": {
     "char": 1,
     "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "ease": "sine",
+    "easeDir": "InOut",
     "x": 0,
     "y": 0
    }
@@ -2531,7 +2531,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2544,7 +2544,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2557,7 +2557,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2570,7 +2570,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2583,9 +2583,9 @@
    "e": "FocusCamera",
    "v": {
     "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "duration": 3,
+    "ease": "quad",
+    "easeDir": "Out",
     "x": 0,
     "y": 0
    }
@@ -2604,8 +2604,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -2618,8 +2618,8 @@
    "v": {
     "char": 1,
     "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "ease": "sine",
+    "easeDir": "InOut",
     "x": 0,
     "y": 0
    }
@@ -2629,9 +2629,9 @@
    "e": "FocusCamera",
    "v": {
     "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "duration": 3,
+    "ease": "quad",
+    "easeDir": "Out",
     "x": 0,
     "y": 0
    }
@@ -2641,7 +2641,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 8,
-    "ease": "expo",
+    "ease": "circ",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2655,8 +2655,8 @@
    "v": {
     "char": 1,
     "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "ease": "sine",
+    "easeDir": "InOut",
     "x": 0,
     "y": 0
    }
@@ -2666,9 +2666,9 @@
    "e": "FocusCamera",
    "v": {
     "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "duration": 3,
+    "ease": "quad",
+    "easeDir": "Out",
     "x": 0,
     "y": 0
    }
@@ -2678,7 +2678,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2692,8 +2692,8 @@
    "v": {
     "char": 1,
     "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "ease": "sine",
+    "easeDir": "InOut",
     "x": 0,
     "y": 0
    }
@@ -2703,7 +2703,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "quad",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
@@ -2716,9 +2716,9 @@
    "e": "FocusCamera",
    "v": {
     "char": 0,
-    "duration": 4,
-    "ease": "CLASSIC",
-    "easeDir": "In",
+    "duration": 3,
+    "ease": "quad",
+    "easeDir": "Out",
     "x": 0,
     "y": 0
    }
@@ -2728,8 +2728,8 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 32,
-    "ease": "expo",
-    "easeDir": "Out",
+    "ease": "sine",
+    "easeDir": "InOut",
     "mode": "stage",
     "widescreenScaleX": 0,
     "widescreenScaleY": 0,
@@ -2741,7 +2741,7 @@
    "e": "ZoomCamera",
    "v": {
     "duration": 4,
-    "ease": "expo",
+    "ease": "back",
     "easeDir": "Out",
     "mode": "stage",
     "widescreenScaleX": 0,
