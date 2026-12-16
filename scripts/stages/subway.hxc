@@ -4,6 +4,7 @@ import funkin.play.character.CharacterType;
 import funkin.graphics.shaders.DropShadowShader;
 import funkin.graphics.shaders.AdjustColorShader;
 import openfl.filters.ShaderFilter;
+import flixel.FlxG;
 
 class Subway extends Stage
 {
@@ -52,7 +53,7 @@ class Subway extends Stage
 		var prop = getNamedProp(propName);
 		if (prop == null || prop.animation == null) return;
 
-		prop.playAnimation(animName, true);
+		try { prop.playAnimation(animName, true); } catch (e:Dynamic) {}
 	}
 
 	function applyCharacterLighting(character, isPlayer:Bool)
@@ -63,27 +64,34 @@ class Subway extends Stage
 
 	function applyTopLight(character, isPlayer:Bool, lightAngle:Float)
 	{
-		var rim = new DropShadowShader();
-		rim.color = 0xFF594E1A;
-		rim.angle = lightAngle;
-		rim.strength = 1;
-		rim.distance = 14;
-		character.shader = rim;
-		rim.attachedSprite = character;
+		// Custom shaders are off on phones to avoid crashes and lag.
+		if (FlxG.onMobile) return;
 
-		character.animation.onFrameChange.add(function()
+		try
 		{
-			if (isPlayer)
+			var rim = new DropShadowShader();
+			rim.color = 0xFF594E1A;
+			rim.angle = lightAngle;
+			rim.strength = 1;
+			rim.distance = 14;
+			character.shader = rim;
+			rim.attachedSprite = character;
+
+			character.animation.onFrameChange.add(function()
 			{
-				var bf = getBoyfriend();
-				if (bf != null) rim.updateFrameInfo(bf.frame);
-			}
-			else
-			{
-				var dad = getDad();
-				if (dad != null) rim.updateFrameInfo(dad.frame);
-			}
-		});
+				if (isPlayer)
+				{
+					var bf = getBoyfriend();
+					if (bf != null) rim.updateFrameInfo(bf.frame);
+				}
+				else
+				{
+					var dad = getDad();
+					if (dad != null) rim.updateFrameInfo(dad.frame);
+				}
+			});
+		}
+		catch (e:Dynamic) {}
 	}
 
 	override public function onSongStart(event)
@@ -112,25 +120,35 @@ class Subway extends Stage
 
 	function applyMetroDark()
 	{
+		// Camera filters are off on phones to avoid crashes and lag.
+		if (FlxG.onMobile) return;
+
 		var state = PlayState.instance;
 		if (state == null || state.camGame == null) return;
 
-		if (metroDarkFilter == null)
+		try
 		{
-			metroDarkShader = new AdjustColorShader();
-			metroDarkShader.brightness = -20;
-			metroDarkFilter = new ShaderFilter(metroDarkShader);
-		}
+			if (metroDarkFilter == null)
+			{
+				metroDarkShader = new AdjustColorShader();
+				metroDarkShader.brightness = -20;
+				metroDarkFilter = new ShaderFilter(metroDarkShader);
+			}
 
-		metroDarkCam = state.camGame;
-		metroDarkCam.filters = [metroDarkFilter];
+			metroDarkCam = state.camGame;
+			metroDarkCam.filters = [metroDarkFilter];
+		}
+		catch (e:Dynamic)
+		{
+			metroDarkCam = null;
+		}
 	}
 
 	function clearMetroDark()
 	{
 		if (metroDarkCam == null) return;
 
-		metroDarkCam.filters = [];
+		try { metroDarkCam.filters = []; } catch (e:Dynamic) {}
 		metroDarkCam = null;
 	}
 }

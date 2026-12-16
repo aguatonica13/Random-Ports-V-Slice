@@ -70,7 +70,7 @@
 			"animations": [
 				{
 					"renderType": null,
-					"assetPath": "boppers_right",
+					"assetPath": "stages/subway/boppers_right",
 					"prefix": "bop",
 					"atlasSettings": null,
 					"animType": null,

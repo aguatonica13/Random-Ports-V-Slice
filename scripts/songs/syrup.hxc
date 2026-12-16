@@ -19,6 +19,9 @@ import flixel.tweens.FlxEase;
  * - Ports the Psych defaultCamZoom smooth zoom, because this engine
  *   changes the zoom in one frame.
  * - Blows Chris's health icon off the screen at the last section.
+ *
+ * On phones the 4:3 bars and the strumline move are skipped. The engine
+ * keeps the full screen and places the touch controls itself.
  */
 class SyrupSong extends Song
 {
@@ -215,6 +218,13 @@ class SyrupSong extends Song
 	/** Black bars on their own camera, so the HUD bop cannot move them. */
 	function buildBars():Void
 	{
+		// Phones use the full screen for the touch controls, so no 4:3 bars.
+		if (FlxG.onMobile)
+		{
+			removeBars();
+			return;
+		}
+
 		var state:PlayState = PlayState.instance;
 		if (state == null) return;
 
@@ -280,6 +290,9 @@ class SyrupSong extends Song
 	 */
 	function moveStrumlines():Void
 	{
+		// Phones place the strumlines and the touch hitboxes themselves.
+		if (FlxG.onMobile) return;
+
 		var state:PlayState = PlayState.instance;
 		if (state == null) return;
 
@@ -313,19 +326,26 @@ class SyrupSong extends Song
 
 		owner = state;
 
-		explosion = new FunkinSprite(34, -37);
-		explosion.frames = Paths.getSparrowAtlas('stages/syrup/explosionLMAO');
-		var anim:Dynamic = explosion.animation;
-		anim.addByPrefix('boom', 'explosio', 24, true);
-		explosion.scale.set(4, 4);
-		explosion.updateHitbox();
-		explosion.alpha = 0;
-		explosion.zIndex = 2000000;
+		try
+		{
+			explosion = new FunkinSprite(34, -37);
+			explosion.frames = Paths.getSparrowAtlas('stages/syrup/explosionLMAO');
+			var anim:Dynamic = explosion.animation;
+			anim.addByPrefix('boom', 'explosio', 24, true);
+			explosion.scale.set(4, 4);
+			explosion.updateHitbox();
+			explosion.alpha = 0;
+			explosion.zIndex = 2000000;
 
-		try { explosion.cameras = [state.camHUD]; } catch (e:Dynamic) {}
+			try { explosion.cameras = [state.camHUD]; } catch (e:Dynamic) {}
 
-		state.add(explosion);
-		try { state.refresh(); } catch (e:Dynamic) {}
+			state.add(explosion);
+			try { state.refresh(); } catch (e:Dynamic) {}
+		}
+		catch (e:Dynamic)
+		{
+			explosion = null;
+		}
 	}
 
 	function getIcon(state:PlayState):Dynamic
