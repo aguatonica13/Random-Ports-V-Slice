@@ -1,0 +1,50 @@
+name: Invert FocusCamera targets
+on:
+  push:
+    paths:
+      - '.github/workflows/invert-focus-camera.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  invert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Swap FocusCamera player and opponent targets
+        run: |
+          python3 - <<'PY'
+          import json
+          paths = ['data/songs/groovin/groovin-chart.json', 'data/songs/syrup/syrup-chart.json']
+          total = 0
+          for p in paths:
+              with open(p, 'r', encoding='utf-8') as f:
+                  data = json.load(f)
+              n = 0
+              for ev in data.get('events', []):
+                  if not isinstance(ev, dict) or ev.get('e') != 'FocusCamera':
+                      continue
+                  v = ev.get('v')
+                  if isinstance(v, dict) and 'char' in v:
+                      c = v['char']
+                      if c in (0, 1, '0', '1'):
+                          v['char'] = 1 - int(c)
+                          n += 1
+                  elif isinstance(v, (int, str)) and str(v) in ('0', '1'):
+                      ev['v'] = 1 - int(v)
+                      n += 1
+              with open(p, 'w', encoding='utf-8') as f:
+                  json.dump(data, f, indent=1, ensure_ascii=False)
+                  f.write('\n')
+              print(p, 'swapped', n)
+              total += n
+          print('total swapped', total)
+          PY
+      - name: Commit chart changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/songs/groovin/groovin-chart.json data/songs/syrup/syrup-chart.json
+          if git diff --cached --quiet; then echo 'No chart changes'; else git commit -m "Invert FocusCamera targets on all Random Ports charts [skip ci]" && git push; fi
