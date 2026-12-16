@@ -20,8 +20,11 @@ import flixel.tweens.FlxEase;
  *   changes the zoom in one frame.
  * - Blows Chris's health icon off the screen at the last section.
  *
- * On phones the 4:3 bars and the strumline move are skipped. The engine
- * keeps the full screen and places the touch controls itself.
+ * On phones the 4:3 area and the black side bars stay.
+ * - Arrows touch scheme: the engine keeps its own note layout, so the mod
+ *   does not move the strumlines. The touch arrows follow the receptors.
+ * - Other touch schemes: the lanes are placed inside the 4:3 area.
+ * - The opponent strumline is hidden on phones to make room.
  */
 class SyrupSong extends Song
 {
@@ -215,20 +218,17 @@ class SyrupSong extends Song
 		catch (e:Dynamic) {}
 	}
 
-	/** Black bars on their own camera, so the HUD bop cannot move them. */
+	/**
+	 * Black bars on their own camera, so the HUD bop cannot move them.
+	 * The bar camera is placed right after the game camera, so the HUD,
+	 * the pause button and the touch arrows stay above the bars.
+	 */
 	function buildBars():Void
 	{
-		// Phones use the full screen for the touch controls, so no 4:3 bars.
-		if (FlxG.onMobile)
-		{
-			removeBars();
-			return;
-		}
-
 		var state:PlayState = PlayState.instance;
 		if (state == null) return;
 
-		var offset:Float = (FlxG.width - FlxG.height * (960.0 / 720.0)) / 2;
+		var offset:Float = barOffset();
 		if (offset <= 0) return;
 
 		if (barsFor == state && leftBar != null && rightBar != null && leftBar.exists && rightBar.exists)
@@ -243,7 +243,14 @@ class SyrupSong extends Song
 		{
 			barCam = new FlxCamera(0, 0, FlxG.width, FlxG.height, 1);
 			try { barCam.bgColor = FlxColor.TRANSPARENT; } catch (e:Dynamic) {}
-			try { FlxG.cameras.add(barCam, false); } catch (e:Dynamic) {}
+			try
+			{
+				FlxG.cameras.insert(barCam, 1, false);
+			}
+			catch (e:Dynamic)
+			{
+				try { FlxG.cameras.add(barCam, false); } catch (e2:Dynamic) {}
+			}
 		}
 
 		leftBar = new FlxSprite(0, 0).makeGraphic(Std.int(offset), FlxG.height, FlxColor.BLACK);
@@ -283,16 +290,50 @@ class SyrupSong extends Song
 		barsFor = null;
 	}
 
+	/** Width of one black side bar. 0 when the screen is already 4:3 or narrower. */
+	function barOffset():Float
+	{
+		var w:Float = 0;
+		var h:Float = 0;
+		try { w = FlxG.width; h = FlxG.height; } catch (e:Dynamic) { return 0; }
+		var offset:Float = (w - h * (960.0 / 720.0)) / 2;
+		return offset > 0 ? offset : 0;
+	}
+
+	function isMobile():Bool
+	{
+		try { return FlxG.onMobile; } catch (e:Dynamic) {}
+		return false;
+	}
+
+	/** True on phones when the Arrows touch scheme is active. */
+	function isArrowTouchScheme():Bool
+	{
+		if (!isMobile()) return false;
+		try
+		{
+			var scheme:Dynamic = Preferences.controlsScheme;
+			if (scheme == null) return true;
+			var name:Dynamic = Std.string(scheme);
+			if (name == null) return true;
+			return name == '' || name == 'Arrows';
+		}
+		catch (e:Dynamic) {}
+		// Arrows is the default touch scheme on phones.
+		return true;
+	}
+
 	/**
 	 * The original 960x720 screen puts the first opponent lane at x=40 and the
 	 * first player lane at x=540. The 4:3 area starts at x=160 here, and the
 	 * lane is 112 wide, so the lane group starts 56 pixels before that point.
+	 *
+	 * On phones the opponent strumline is hidden. With the Arrows touch scheme
+	 * the engine places the player strumline and the touch arrows itself. For
+	 * other touch schemes the player strumline is placed inside the 4:3 area.
 	 */
 	function moveStrumlines():Void
 	{
-		// Phones place the strumlines and the touch hitboxes themselves.
-		if (FlxG.onMobile) return;
-
 		var state:PlayState = PlayState.instance;
 		if (state == null) return;
 
@@ -303,8 +344,55 @@ class SyrupSong extends Song
 		if (player == null) { try { player = state.strumlinePlayer; } catch (e:Dynamic) {} }
 		if (opponent == null) { try { opponent = state.strumlineOpponent; } catch (e:Dynamic) {} }
 
-		if (player != null) { try { player.x = 648; player.y = 50; } catch (e:Dynamic) {} }
-		if (opponent != null) { try { opponent.x = 144; opponent.y = 50; } catch (e:Dynamic) {} }
+		var mobile:Bool = isMobile();
+
+		if (mobile)
+		{
+			// Hide the opponent arrows and notes on phones.
+			if (opponent != null) { try { opponent.visible = false; } catch (e:Dynamic) {} }
+
+			// Arrows touch scheme: do not touch the lanes. The engine put the
+			// player strumline at the bottom of the screen and the touch
+			// arrows follow it. Moving it made notes scroll in from offscreen.
+			if (isArrowTouchScheme()) return;
+
+			var offset:Float = barOffset();
+			var down:Bool = false;
+			try { down = Preferences.downscroll; } catch (e:Dynamic) {}
+
+			if (player != null)
+			{
+				try
+				{
+					player.x = offset + 488;
+					player.y = down ? FlxG.height - player.height - 50 : 50;
+				}
+				catch (e:Dynamic) {}
+			}
+			return;
+		}
+
+		// PC keeps the original 4:3 lane positions, in both scroll directions.
+		var pcDown:Bool = false;
+		try { pcDown = Preferences.downscroll; } catch (e:Dynamic) {}
+		if (player != null)
+		{
+			try
+			{
+				player.x = 648;
+				player.y = pcDown ? FlxG.height - player.height - 50 : 50;
+			}
+			catch (e:Dynamic) {}
+		}
+		if (opponent != null)
+		{
+			try
+			{
+				opponent.x = 144;
+				opponent.y = pcDown ? FlxG.height - opponent.height - 50 : 50;
+			}
+			catch (e:Dynamic) {}
+		}
 	}
 
 	function buildExplosion():Void
