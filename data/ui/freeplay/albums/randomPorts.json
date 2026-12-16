@@ -5,10 +5,10 @@
 		"AguaTonica"
 	],
 	"albumArtAsset": "freeplay/albumRoll/groovinAlbum",
-	"albumTitleAsset": "freeplay/albumRoll/groovinAlbum",
+	"albumTitleAsset": "freeplay/albumRoll/randomPorts-title",
 	"albumTitleOffsets": [
 		-10,
-		0
+		20
 	],
 	"albumOSTName": "RANDOM PORTS OST"
 }

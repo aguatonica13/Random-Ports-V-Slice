@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<TextureAtlas imagePath="groovinAlbum.png">
-	<SubTexture name="idle0" x="0" y="0" width="1" height="1"/>
-	<SubTexture name="switch0" x="0" y="0" width="1" height="1"/>
-</TextureAtlas>
